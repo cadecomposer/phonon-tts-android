@@ -37,7 +37,7 @@ class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        ui = ui.copy(sample = getString(R.string.preview_text))
+        ui = ui.copy(sample = getString(R.string.preview_text), stripSsml = SpeechPreferences.stripSsml(this))
         updateTokenStatus()
         setContent {
             SettingsScreen(ui, SettingsActions(
@@ -61,6 +61,7 @@ class SettingsActivity : ComponentActivity() {
                 selectVoice = { index -> ui.voices.getOrNull(index)?.let { BundledVoices.select(this, it.first, it.second) }; ui = ui.copy(selectedVoice = index, sample = Samples.text[ui.voices.getOrNull(index)?.first] ?: ui.sample) },
                 editSample = { ui = ui.copy(sample = it) },
                 changeRate = { ui = ui.copy(rate = it) },
+                setStripSsml = { enabled -> SpeechPreferences.setStripSsml(this, enabled); ui = ui.copy(stripSsml = enabled) },
                 editToken = { ui = ui.copy(token = it) },
                 saveToken = { saveToken() }, deleteToken = {
                     try { tokenStore.delete(); ui = ui.copy(token = ""); updateTokenStatus() }

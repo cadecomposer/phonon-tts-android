@@ -26,6 +26,8 @@
   <string name="install_complete">Modell erfolgreich installiert und geladen.</string>
   <string name="cancelled">Abgebrochen. Vorhandene Installationen bleiben erhalten.</string>
   <string name="preview_rate">Tempo: %d%%</string>
+  <string name="strip_ssml">SSML-Tags entfernen (experimentell)</string>
+  <string name="strip_ssml_help">Standardmäßig aus. Einschalten, wenn eine App rohes SSML sendet und die Tag-Namen vorgelesen werden.</string>
   <string name="preview_text">Dies ist ein Beispiel für Sprachsynthese.</string>
   <string name="preview">Vorschau sprechen</string>
   <string name="stop_preview">Vorschau stoppen</string>

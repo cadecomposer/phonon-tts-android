@@ -73,7 +73,11 @@ class PhononService : TextToSpeechService() {
         val lang = choice.lang
         val speaker = choice.speaker
         // Apps like TomTom pass SSML straight through; the models would read the markup aloud.
-        val text = Ssml.strip(request.charSequenceText?.toString().orEmpty())
+        // Stripping stays opt-in because some callers expect the markup to be spoken or handled
+        // by another layer.
+        val text = request.charSequenceText?.toString().orEmpty().let {
+            if (SpeechPreferences.stripSsml(this)) Ssml.strip(it) else it
+        }
         if (callback.start(SAMPLE_RATE, AudioFormat.ENCODING_PCM_16BIT, 1) != TextToSpeech.SUCCESS) return
         if (text.isBlank()) {
             callback.done()

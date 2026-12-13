@@ -1,3 +1,5 @@
+> **Note:** This is a fork of [Zwiebelrostbraten/phonon-tts-android](https://github.com/Zwiebelrostbraten/phonon-tts-android) that adds a toggle for stripping SSML tags.
+
 <p align="center">
   <img src="docs/readme/app-icon.svg" width="96" height="96" alt="Phonon TTS Community app icon">
 </p>

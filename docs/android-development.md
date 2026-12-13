@@ -49,7 +49,8 @@ python3 android/tts-engine/validate-resources.py
   --tests ai.gradium.phonon.tts.InventoryTest \
   --tests ai.gradium.phonon.tts.SelectionPolicyTest \
   --tests ai.gradium.phonon.tts.VoiceCatalogPolicyTest \
-  --tests ai.gradium.phonon.tts.VoicePackStoreTest --console=plain
+  --tests ai.gradium.phonon.tts.VoicePackStoreTest \
+  --tests ai.gradium.phonon.tts.SsmlTest --console=plain
 ```
 
 With `TMPDIR` exported as above, test temporary files use that scratch directory. The optional public-voice network test is enabled explicitly:

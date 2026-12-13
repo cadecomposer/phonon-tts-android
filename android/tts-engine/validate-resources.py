@@ -17,7 +17,7 @@ for lang in locales:
     sets[lang] = strings
 base = sets['en']
 assert all(strings['about_fork'].startswith('1.1.0 · ') for strings in sets.values())
-assert len(base) == 74 and 'prefer_language' not in base
+assert len(base) == 76 and 'prefer_language' not in base
 pattern = r'%(?:\d+\$)?[\d.]*[a-zA-Z%]'
 for lang, strings in sets.items():
     assert strings.keys() == base.keys(), f'Key mismatch: {lang}'

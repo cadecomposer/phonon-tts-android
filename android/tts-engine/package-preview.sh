@@ -12,7 +12,7 @@ for abi in arm64-v8a x86_64; do
     }
 done
 python3 "$APP_DIR/validate-resources.py"
-"$APP_DIR/gradlew" -p "$APP_DIR" assembleRelease testDebugUnitTest --tests ai.gradium.phonon.tts.FocusedTest --tests ai.gradium.phonon.tts.ProgressTest --tests ai.gradium.phonon.tts.SettingsStateTest --tests ai.gradium.phonon.tts.ModelDeletionTest --tests ai.gradium.phonon.tts.InventoryTest --tests ai.gradium.phonon.tts.SelectionPolicyTest --tests ai.gradium.phonon.tts.VoiceCatalogPolicyTest --tests ai.gradium.phonon.tts.VoicePackStoreTest --console=plain
+"$APP_DIR/gradlew" -p "$APP_DIR" assembleRelease testDebugUnitTest --tests ai.gradium.phonon.tts.FocusedTest --tests ai.gradium.phonon.tts.ProgressTest --tests ai.gradium.phonon.tts.SettingsStateTest --tests ai.gradium.phonon.tts.ModelDeletionTest --tests ai.gradium.phonon.tts.InventoryTest --tests ai.gradium.phonon.tts.SelectionPolicyTest --tests ai.gradium.phonon.tts.VoiceCatalogPolicyTest --tests ai.gradium.phonon.tts.VoicePackStoreTest --tests ai.gradium.phonon.tts.SsmlTest --console=plain
 python3 - "$APP_DIR" "$ARTIFACT_DIR" <<'PY'
 import json, hashlib, pathlib, shutil, struct, sys, zipfile
 app, destination = map(pathlib.Path, sys.argv[1:])

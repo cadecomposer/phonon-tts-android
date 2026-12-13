@@ -34,6 +34,7 @@ internal data class SettingsUiState(
     val packLabel: String = "", val packReady: Boolean = false,
     val voices: List<Pair<String, String>> = emptyList(), val selectedVoice: Int = 0,
     val sample: String = "", val rate: Int = 100, val speaking: Boolean = false,
+    val stripSsml: Boolean = false,
     val previewError: String = "", val token: String = "", val tokenStatus: String = "",
     val confirmReplacement: Boolean = false, val licenseText: String? = null
 )
@@ -43,6 +44,7 @@ internal data class SettingsActions(
     val selectInstalled: (String) -> Unit,
     val selectModel: (Int) -> Unit, val selectVoice: (Int) -> Unit,
     val editSample: (String) -> Unit, val changeRate: (Int) -> Unit,
+    val setStripSsml: (Boolean) -> Unit,
     val editToken: (String) -> Unit, val saveToken: () -> Unit, val deleteToken: () -> Unit,
     val download: () -> Unit, val importModel: () -> Unit, val cancelInstall: () -> Unit,
     val preview: () -> Unit, val stopPreview: () -> Unit, val terms: () -> Unit,
@@ -144,6 +146,14 @@ internal fun SettingsScreen(state: SettingsUiState, actions: SettingsActions) {
                                     val rateLabel = stringResource(R.string.preview_rate, state.rate)
                                     Text(rateLabel, style = MaterialTheme.typography.labelLarge)
                                     Slider(value = state.rate.toFloat(), onValueChange = { actions.changeRate(it.toInt().coerceIn(50, 200)) }, valueRange = 50f..200f, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { contentDescription = rateLabel })
+                                }
+                                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    val ssmlLabel = stringResource(R.string.strip_ssml)
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(ssmlLabel, style = MaterialTheme.typography.titleMedium)
+                                        Text(stringResource(R.string.strip_ssml_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                    Switch(checked = state.stripSsml, onCheckedChange = actions.setStripSsml, modifier = Modifier.semantics { contentDescription = ssmlLabel })
                                 }
                                 Button(onClick = actions.preview, enabled = state.sample.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.preview)) }
                                 if (state.speaking) OutlinedButton(onClick = actions.stopPreview, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.stop_preview)) }

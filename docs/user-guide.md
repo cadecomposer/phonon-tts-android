@@ -69,6 +69,8 @@ Kindle behavior depends on the book, app, device and available Assistive Reader 
 
 Tempo can be adjusted from **50–200%**. Pitch adjustment is disabled, including Android pitch requests. Material 3 light and dark themes follow Android settings, as does the interface language. The interface supports English, German, French, Spanish and Portuguese; other locales fall back to English.
 
+**Strip SSML tags (experimental)** is off by default. Enable it if an app passes raw SSML to the engine and the tag names are read aloud; Phonon then keeps the spoken words and removes the markup.
+
 On Android 8+ (API 26), Phonon supplies sentence range callbacks for readers that use them. Word-level timing and automatic detection of the text’s language are unavailable. A reader’s explicit language or voice choice can affect model routing.
 
 ## Credits and licenses

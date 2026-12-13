@@ -26,6 +26,8 @@
   <string name="install_complete">Modèle installé et chargé.</string>
   <string name="cancelled">Annulé. Les installations existantes sont conservées.</string>
   <string name="preview_rate">Vitesse : %d%%</string>
+  <string name="strip_ssml">Supprimer les balises SSML (expérimental)</string>
+  <string name="strip_ssml_help">Désactivé par défaut. Activez cette option si une application envoie du SSML brut et que les noms des balises sont lus à voix haute.</string>
   <string name="preview_text">Ceci est un exemple de synthèse vocale.</string>
   <string name="preview">Écouter l’aperçu</string>
   <string name="stop_preview">Arrêter l’aperçu</string>

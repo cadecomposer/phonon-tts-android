@@ -26,6 +26,8 @@
   <string name="install_complete">Modelo instalado e carregado.</string>
   <string name="cancelled">Cancelado. As instalações existentes são preservadas.</string>
   <string name="preview_rate">Velocidade: %d%%</string>
+  <string name="strip_ssml">Remover tags SSML (experimental)</string>
+  <string name="strip_ssml_help">Desativado por padrão. Ative se um aplicativo enviar SSML bruto e os nomes das tags forem lidos em voz alta.</string>
   <string name="preview_text">Este é um exemplo de síntese de voz.</string>
   <string name="preview">Ouvir prévia</string>
   <string name="stop_preview">Parar prévia</string>

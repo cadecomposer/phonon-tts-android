@@ -26,6 +26,8 @@
   <string name="install_complete">Model installed and loaded successfully.</string>
   <string name="cancelled">Cancelled. Existing installations preserved.</string>
   <string name="preview_rate">Tempo: %d%%</string>
+  <string name="strip_ssml">Strip SSML tags (experimental)</string>
+  <string name="strip_ssml_help">Off by default. Enable if an app sends raw SSML and the tag names are read aloud.</string>
   <string name="preview_text">This is an example of speech synthesis.</string>
   <string name="preview">Speak preview</string>
   <string name="stop_preview">Stop preview</string>
